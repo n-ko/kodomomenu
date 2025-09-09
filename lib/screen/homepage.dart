@@ -55,17 +55,20 @@ class _HomePageState extends State<HomePage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('入力を選んで「提案して」を押すだけ', style: TextStyle(fontSize: 16)),
+                const Text('調理するときは「つくる」、調理したくないときは「つくらない」を選んでね',
+                    style: TextStyle(fontSize: 16)),
                 const SizedBox(height: 12),
-                ModeSelector(
-                  mode: _mode,
-                  onModeChanged: (newMode) {
-                    setState(() {
-                      _mode = newMode;
-                      _result = '';
-                    });
-                  },
-                ),
+                SizedBox(
+                    width: 300,
+                    child: ModeSelector(
+                      mode: _mode,
+                      onModeChanged: (newMode) {
+                        setState(() {
+                          _mode = newMode;
+                          _result = '';
+                        });
+                      },
+                    )),
                 const SizedBox(height: 16),
                 LoadingButton(loading: _loading, onPressed: request),
                 const SizedBox(height: 16),

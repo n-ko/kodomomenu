@@ -11,7 +11,6 @@ class ApiService {
       String.fromEnvironment('TEST_TOKEN', defaultValue: '');
 
   static Future<String> fetchRecommendation(Mode mode, String uid) async {
-    //final id = await DeviceService.deviceId();
     final headers = {'Content-Type': 'application/json'};
     if (kTestMode && kTestToken.isNotEmpty) {
       headers['x-test-token'] = kTestToken; // 認証用
@@ -31,7 +30,6 @@ class ApiService {
     if (resp.statusCode == 200) {
       final data = jsonDecode(resp.body) as Map<String, dynamic>;
       return (data['summary'] as String?) ?? '';
-      //await LimitService.bumpCount();
     } else {
       throw Exception('サーバーでエラーが発生しました（${resp.statusCode}）');
     }
