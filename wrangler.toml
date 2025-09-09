@@ -1,0 +1,9 @@
+name = "kodomo-menu"
+main = "src/worker.mjs"
+compatibility_date = "2024-11-20"
+
+
+[[kv_namespaces]]
+binding = "MENU_LIMITS"
+id = "<YOUR_KV_ID>" # wrangler で作成
+preview_id = "<YOUR_KV_PREVIEW_ID>"
